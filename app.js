@@ -479,7 +479,7 @@
       if (targetW !== imgState.width) noteBits.push('Resized from ' + imgState.width + ' × ' + imgState.height + ' to ' + targetW + ' × ' + targetH + '.');
       if (formatKey === 'jpeg' && /png|webp/i.test(extOf(imgState.file.name))) noteBits.push('Transparent areas became white, because JPEG has no transparency.');
       if (formatKey === 'bmp') noteBits.push('BMP is uncompressed — this file is meant for old software, not for email.');
-      if (diff > 0) noteBits.push('The new file is larger than the source; that is normal when moving to PNG or BMP from JPEG.');
+      if (diff > 0) noteBits.push('The new file is larger than the source; that is normal when moving to a lossless or uncompressed format such as PNG or BMP.');
       $('img-result-note').textContent = noteBits.join(' ');
 
       $('img-empty').hidden = true;
@@ -781,7 +781,7 @@
     $('i2p-kind').textContent = opts.kind || '';
     $('i2p-pages').textContent = String(opts.pages);
     $('i2p-pages-sub').textContent = opts.pagesSub || '';
-    $('i2p-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    $('i2p-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
     $('i2p-note').textContent = opts.note || '';
     $('p2i-thumbs').innerHTML = '';
     $('i2p-download').hidden = !opts.pdfUrl;
@@ -1394,6 +1394,7 @@
       showError($('merge-error'), '');
     });
     $('split-run').addEventListener('click', splitRun);
+    $('split-range').addEventListener('input', function () { showError($('split-error'), ''); });
 
     $('split-all').addEventListener('click', function () {
       if (!pdfState.splitPages) return;
@@ -1691,7 +1692,8 @@
       $('audio-playhead').textContent = fmtTime(0);
       requestAnimationFrame(redrawWaveform);
     }).catch(function (err) {
-      console.error(err);
+      // A file the browser cannot decode is an expected outcome, not a bug.
+      console.warn('Quick File Converter: audio decode failed —', (err && err.message) || err);
       setStatus($('audio-status'), '');
       showError($('audio-error'), audioDecodeMessage(file, err));
       $('audio-file').hidden = true;
