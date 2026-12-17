@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick File Converter — Image, PDF &amp; Audio Conversion in Your Browser</title>
+  <meta name="description" content="Free browser-based file tools: convert and compress PNG, JPEG, WebP and BMP; turn images into a PDF or extract PDF pages as images; merge and split PDFs; trim audio and export WAV or MP3 — including MP4 and WebM soundtracks. Files never leave your browser.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://come0100-jpg.github.io/quick-file-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quick File Converter">
+  <meta property="og:title" content="Quick File Converter — Image, PDF &amp; audio tools that never upload your files">
+  <meta property="og:description" content="Convert images, build and unpack PDFs, merge and split pages, and trim audio to WAV or MP3. Everything runs inside this browser tab.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/quick-file-converter/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EQF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Quick File Converter",
+    "url": "https://come0100-jpg.github.io/quick-file-converter/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Image converter and compressor (PNG, JPEG, WebP, BMP)",
+      "Images to PDF and PDF pages to PNG or JPG",
+      "PDF merge and page-range split",
+      "Audio converter and trimmer (WAV, MP3, MP4/M4A, WebM, OGG)"
+    ],
+    "description": "Free file conversion tools that run entirely in the browser: image format conversion and compression, images to PDF, PDF to images, PDF merge and split, and audio trimming with WAV or MP3 export. No upload, no sign-up.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tools</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Quick File Converter home">
+        <span class="brand-mark" aria-hidden="true">QF</span>
+        <span class="brand-text">
+          <span class="brand-name">Quick File Converter</span>
+          <span class="brand-tag">by Everyday Smart Living</span>
+        </span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-label" id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero container" id="top">
+    <p class="eyebrow">Free · No sign-up · Runs entirely in your browser</p>
+    <h1>Change the file, not who gets to see it.</h1>
+    <p class="lede">Shrink a photo, pack images into a PDF, cut three pages out of a contract, or keep the audio from a screen recording. Four small converters that work on the file you already have — no upload, no queue, no account.</p>
+    <div class="privacy-strip">
+      <span class="privacy-dot" aria-hidden="true"></span>
+      <span>100% Private — Files never leave your browser.
+        <small>Image, PDF and audio processing happens in this tab. Nothing is uploaded, stored or logged.</small>
+      </span>
+    </div>
+  </section>
+
+  <nav class="tool-tabs container" aria-label="Tools">
+    <div class="tablist" role="tablist" aria-label="Choose a tool">
+      <button class="tab" id="tab-image" role="tab" aria-selected="true" aria-controls="panel-image" type="button">
+        <span class="tab-icon" aria-hidden="true">🖼️</span>
+        <span class="tab-label">Image Converter</span>
+      </button>
+      <button class="tab" id="tab-img2pdf" role="tab" aria-selected="false" aria-controls="panel-img2pdf" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">🗂️</span>
+        <span class="tab-label">Images ↔ PDF</span>
+      </button>
+      <button class="tab" id="tab-pdf" role="tab" aria-selected="false" aria-controls="panel-pdf" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">✂️</span>
+        <span class="tab-label">PDF Merge &amp; Split</span>
+      </button>
+      <button class="tab" id="tab-audio" role="tab" aria-selected="false" aria-controls="panel-audio" tabindex="-1" type="button">
+        <span class="tab-icon" aria-hidden="true">🎵</span>
+        <span class="tab-label">Audio Converter</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="container">
+
+    <!-- ============================================================ -->
+    <!-- 1. Image Converter & Compressor                              -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" tabindex="0">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 01</p>
+          <h2>Image Converter &amp; Compressor</h2>
+          <p class="panel-desc">Move a picture between PNG, JPEG, WebP and BMP, pull the quality down until the file fits an upload limit, or cap the width so a phone photo stops being 4000 pixels wide.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Image guides on the blog <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card inputs">
+          <div class="card-head">
+            <h3 class="card-title">Your image</h3>
+            <button class="btn btn-ghost btn-sm" id="img-reset" type="button">Start over</button>
+          </div>
+
+          <div class="dropzone" id="img-drop" tabindex="0" role="button" aria-label="Choose or drop an image file">
+            <span class="dropzone-icon" aria-hidden="true">🖼️</span>
+            <p class="dropzone-title">Drop a PNG, JPEG, WebP or BMP here</p>
+            <p class="dropzone-sub">or <span class="link-like">browse your files</span></p>
+            <input class="dropzone-input" id="img-input" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp">
+          </div>
+
+          <div class="file-chip" id="img-file" hidden>
+            <span class="file-chip-name" id="img-file-name"></span>
+            <span class="file-chip-meta" id="img-file-meta"></span>
+          </div>
+
+          <div class="notice is-error" id="img-error" hidden></div>
+
+          <div class="field-row" style="margin-top:1rem">
+            <label class="field" for="img-format">
+              <span class="field-label">Convert to</span>
+              <select class="select" id="img-format">
+                <option value="jpeg" selected>JPEG — smallest for photos</option>
+                <option value="png">PNG — lossless, keeps transparency</option>
+                <option value="webp">WebP — smallest overall</option>
+                <option value="bmp">BMP — uncompressed, for old tools</option>
+              </select>
+            </label>
+            <label class="field" for="img-quality">
+              <span class="field-label">Quality <span class="field-aux" id="img-quality-val">82%</span></span>
+              <input class="range" id="img-quality" type="range" min="10" max="100" step="1" value="82">
+            </label>
+          </div>
+          <p class="field-hint" id="img-quality-hint">Quality applies to JPEG and WebP. PNG and BMP ignore it.</p>
+
+          <div class="option-row" style="margin-bottom:0.2rem">
+            <label class="checkbox" for="img-resize">
+              <input id="img-resize" type="checkbox">
+              <span>Limit the width</span>
+            </label>
+          </div>
+          <label class="field" for="img-maxw">
+            <span class="field-label">Maximum width</span>
+            <span class="input-wrap">
+              <input id="img-maxw" type="number" min="16" max="20000" step="1" value="1600" inputmode="numeric" disabled>
+              <span class="unit">px</span>
+            </span>
+          </label>
+          <p class="field-hint">Height follows the aspect ratio. Smaller images are never enlarged.</p>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="img-convert" type="button" disabled>Convert image</button>
+            <span class="copy-note" id="img-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card results">
+          <p class="result-label">Result</p>
+          <div class="empty-state" id="img-empty">
+            <strong>Nothing converted yet</strong>
+            Drop an image on the left and pick a format. The result appears here with both file sizes side by side, so you can see what the change actually bought you.
+          </div>
+
+          <div id="img-result" hidden>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Original</span>
+                <strong id="img-before-size">—</strong>
+                <span class="stat-sub" id="img-before-meta">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Converted</span>
+                <strong id="img-after-size">—</strong>
+                <span class="stat-sub" id="img-after-meta">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Difference</span>
+                <strong id="img-diff">—</strong>
+                <span class="stat-sub" id="img-diff-sub">—</span>
+              </div>
+            </div>
+
+            <figure class="result-figure">
+              <img id="img-preview" alt="Preview of the converted image">
+            </figure>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" id="img-download" href="#" download>Download converted image</a>
+            </div>
+            <p class="fine-print" id="img-result-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>What each format is actually good for</summary>
+        <div class="notes-body">
+          <p><strong>JPEG</strong> throws away detail the eye skips and gets the smallest file for photographs. It has no transparency, so any transparent area becomes white here.</p>
+          <p><strong>PNG</strong> is lossless and keeps transparency — right for screenshots, logos and anything with text or flat colour. It is often larger than the source JPEG.</p>
+          <p><strong>WebP</strong> usually beats both at the same visual quality and supports transparency. Every current browser can open it, but a few older apps cannot.</p>
+          <p><strong>BMP</strong> is uncompressed and large; it exists for software that refuses anything newer. Expect files several times bigger than the original.</p>
+          <p>Conversion happens on a canvas in this tab. The picture is re-encoded at the quality you choose, so converting a JPEG to JPEG again always loses a little — convert from the original whenever you have it.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. Images ↔ PDF                                              -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-img2pdf" role="tabpanel" aria-labelledby="tab-img2pdf" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 02</p>
+          <h2>Images ↔ PDF</h2>
+          <p class="panel-desc">Turn a pile of photos or scans into one tidy PDF with A4 pages, or pull every page out of a PDF as a PNG or JPG you can paste somewhere else.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Document tips <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card inputs">
+          <div class="segmented" role="group" aria-label="Conversion direction">
+            <button class="segment" id="i2p-mode-images" type="button" aria-pressed="true">Images → PDF</button>
+            <button class="segment" id="i2p-mode-pdf" type="button" aria-pressed="false">PDF → Images</button>
+          </div>
+
+          <!-- Images → PDF -->
+          <div id="i2p-images">
+            <div class="dropzone dropzone-tight" id="i2p-drop" tabindex="0" role="button" aria-label="Choose or drop image files">
+              <span class="dropzone-icon" aria-hidden="true">🗂️</span>
+              <p class="dropzone-title">Drop images here, in the order you want them</p>
+              <p class="dropzone-sub">PNG, JPEG or WebP · several at once · <span class="link-like">browse</span></p>
+              <input class="dropzone-input" id="i2p-input" type="file" multiple accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+            </div>
+
+            <ul class="file-list" id="i2p-list" aria-label="Images to combine"></ul>
+
+            <div class="field-row" style="margin-top:1rem">
+              <label class="field" for="i2p-pagesize">
+                <span class="field-label">Page size</span>
+                <select class="select" id="i2p-pagesize">
+                  <option value="a4" selected>A4 — 210 × 297 mm</option>
+                  <option value="original">Fit the image (no page)</option>
+                </select>
+              </label>
+              <label class="field" for="i2p-margin">
+                <span class="field-label">Margin</span>
+                <select class="select" id="i2p-margin">
+                  <option value="0" selected>None</option>
+                  <option value="18">Small — 6 mm</option>
+                  <option value="36">Medium — 13 mm</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="notice is-error" id="i2p-error" hidden></div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="i2p-build" type="button" disabled>Build PDF</button>
+              <button class="btn btn-ghost" id="i2p-clear" type="button">Clear list</button>
+              <span class="copy-note" id="i2p-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- PDF → Images -->
+          <div id="i2p-pdf" hidden>
+            <div class="dropzone dropzone-tight" id="p2i-drop" tabindex="0" role="button" aria-label="Choose or drop a PDF file">
+              <span class="dropzone-icon" aria-hidden="true">📄</span>
+              <p class="dropzone-title">Drop a PDF here</p>
+              <p class="dropzone-sub">every page becomes an image · <span class="link-like">browse</span></p>
+              <input class="dropzone-input" id="p2i-input" type="file" accept="application/pdf,.pdf">
+            </div>
+
+            <div class="file-chip" id="p2i-file" hidden>
+              <span class="file-chip-name" id="p2i-file-name"></span>
+              <span class="file-chip-meta" id="p2i-file-meta"></span>
+            </div>
+
+            <div class="field-row" style="margin-top:1rem">
+              <label class="field" for="p2i-format">
+                <span class="field-label">Image format</span>
+                <select class="select" id="p2i-format">
+                  <option value="png" selected>PNG — sharp text</option>
+                  <option value="jpeg">JPG — smaller files</option>
+                </select>
+              </label>
+              <label class="field" for="p2i-scale">
+                <span class="field-label">Resolution</span>
+                <select class="select" id="p2i-scale">
+                  <option value="1">1× — screen</option>
+                  <option value="1.5" selected>1.5× — print-ish</option>
+                  <option value="2">2× — high detail</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="notice is-error" id="p2i-error" hidden></div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="p2i-run" type="button" disabled>Extract pages</button>
+              <span class="copy-note" id="p2i-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="progress" id="p2i-progress" hidden><span class="progress-bar" id="p2i-progress-bar"></span></div>
+            <p class="progress-text" id="p2i-progress-text" hidden></p>
+          </div>
+        </div>
+
+        <div class="card results">
+          <p class="result-label">Output</p>
+
+          <div class="empty-state" id="i2p-empty">
+            <strong>Nothing built yet</strong>
+            Add images on the left to make a PDF, or switch to “PDF → Images” to unpack one. Both directions run entirely in this tab with no page limit beyond your own memory.
+          </div>
+
+          <div id="i2p-result" hidden>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Output</span>
+                <strong id="i2p-size">—</strong>
+                <span class="stat-sub" id="i2p-kind">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Pages</span>
+                <strong id="i2p-pages">—</strong>
+                <span class="stat-sub" id="i2p-pages-sub">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Created</span>
+                <strong id="i2p-time">—</strong>
+                <span class="stat-sub">in this tab</span>
+              </div>
+            </div>
+
+            <div class="btn-row" id="i2p-download-row">
+              <a class="btn btn-primary" id="i2p-download" href="#" download>Download PDF</a>
+              <a class="btn btn-ghost" id="p2i-zip" href="#" download hidden>Download all as ZIP</a>
+            </div>
+
+            <div class="thumb-grid" id="p2i-thumbs"></div>
+            <p class="fine-print" id="i2p-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>How the pages are laid out</summary>
+        <div class="notes-body">
+          <p><strong>A4</strong> puts one image per page, scaled to fit inside the margin and centred. Images are never cropped and never enlarged past their own resolution, so a small photo sits in the middle of the page at its native size.</p>
+          <p><strong>Fit the image</strong> makes each page the exact pixel size of its image — useful for comics, screenshots and anything that should have no paper around it.</p>
+          <p>Older scans are often landscape; use the small or medium margin if the content runs close to the paper edge, since most printers cannot print to the edge.</p>
+          <p>Going the other way, PDF pages are rendered by pdf.js at the resolution you pick. Text stays sharp at 2×; a 40-page report at 2× can take a while and produce large PNGs.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. PDF Merge & Split                                         -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 03</p>
+          <h2>PDF Merge &amp; Split</h2>
+          <p class="panel-desc">Join a receipt, a contract and a scan into one PDF in the order you choose — or keep only the pages you need from a long document and leave the rest behind.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Paperwork guides <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card inputs">
+          <h3 class="card-title">Merge PDFs</h3>
+
+          <div class="dropzone dropzone-tight" id="merge-drop" tabindex="0" role="button" aria-label="Choose or drop PDF files to merge">
+            <span class="dropzone-icon" aria-hidden="true">🧩</span>
+            <p class="dropzone-title">Drop two or more PDFs here</p>
+            <p class="dropzone-sub">they are joined in list order · <span class="link-like">browse</span></p>
+            <input class="dropzone-input" id="merge-input" type="file" multiple accept="application/pdf,.pdf">
+          </div>
+
+          <ul class="file-list" id="merge-list" aria-label="PDFs to merge"></ul>
+
+          <div class="notice is-error" id="merge-error" hidden></div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="merge-run" type="button" disabled>Merge PDFs</button>
+            <button class="btn btn-ghost" id="merge-clear" type="button">Clear list</button>
+            <span class="copy-note" id="merge-status" role="status" aria-live="polite"></span>
+          </div>
+
+          <h3 class="card-title card-title-spaced">Split one PDF</h3>
+
+          <div class="dropzone dropzone-tight" id="split-drop" tabindex="0" role="button" aria-label="Choose or drop a PDF file to split">
+            <span class="dropzone-icon" aria-hidden="true">✂️</span>
+            <p class="dropzone-title">Drop one PDF here</p>
+            <p class="dropzone-sub">then name the pages you want · <span class="link-like">browse</span></p>
+            <input class="dropzone-input" id="split-input" type="file" accept="application/pdf,.pdf">
+          </div>
+
+          <div class="file-chip" id="split-file" hidden>
+            <span class="file-chip-name" id="split-file-name"></span>
+            <span class="file-chip-meta" id="split-file-meta"></span>
+          </div>
+
+          <label class="field" for="split-range" style="margin-top:0.9rem">
+            <span class="field-label">Pages to keep <span class="field-aux" id="split-range-hint">e.g. 1-3, 5</span></span>
+            <span class="input-wrap input-wrap-mono">
+              <input id="split-range" type="text" value="1-2" autocomplete="off" spellcheck="false" placeholder="1-3, 5">
+            </span>
+          </label>
+          <div class="btn-row btn-row-wrap">
+            <button class="btn btn-chip" id="split-all" type="button">All pages</button>
+            <button class="btn btn-chip" id="split-first" type="button">First page</button>
+            <button class="btn btn-chip" id="split-last" type="button">Last page</button>
+          </div>
+
+          <div class="notice is-error" id="split-error" hidden></div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="split-run" type="button" disabled>Extract pages</button>
+            <span class="copy-note" id="split-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="card results">
+          <p class="result-label">Result</p>
+          <div class="empty-state" id="pdf-empty">
+            <strong>No PDF built yet</strong>
+            A merged file or an extracted excerpt shows up here with its page count and size. Everything stays on this device — nothing is sent to a server to be joined or cut.
+          </div>
+
+          <div id="pdf-result" hidden>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">File</span>
+                <strong id="pdf-size">—</strong>
+                <span class="stat-sub" id="pdf-kind">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Pages</span>
+                <strong id="pdf-pages">—</strong>
+                <span class="stat-sub" id="pdf-pages-sub">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Source</span>
+                <strong id="pdf-source-count">—</strong>
+                <span class="stat-sub" id="pdf-source-sub">—</span>
+              </div>
+            </div>
+
+            <figure class="result-figure" id="pdf-thumb-wrap" hidden>
+              <img id="pdf-thumb" alt="First page of the generated PDF">
+            </figure>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" id="pdf-download" href="#" download>Download PDF</a>
+            </div>
+            <p class="fine-print" id="pdf-result-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>Page ranges and what survives a merge</summary>
+        <div class="notes-body">
+          <ul>
+            <li><strong>Ranges</strong> use commas and hyphens: <span class="mono">1-3, 5</span> keeps pages 1, 2, 3 and 5. A single number is one page, and spaces are ignored.</li>
+            <li>Pages are copied as they are — text, images, links and rotation are preserved by pdf-lib. Bookmarks, form fields and annotations that span pages are not carried over.</li>
+            <li>A PDF that is password-protected (even with an empty owner password) cannot be opened here. Remove the protection in your PDF reader first.</li>
+            <li>Merging keeps every page at its original size, so an A4 page and a receipt-sized page can sit side by side in the same file.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. Audio Converter & Trimmer                                 -->
+    <!-- ============================================================ -->
+    <section class="tool-panel" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio" tabindex="0" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Tool 04</p>
+          <h2>Audio Converter &amp; Trimmer</h2>
+          <p class="panel-desc">Load a sound file, or the soundtrack of an MP4 or WebM recording, look at the waveform, keep the part you need and save it as WAV or MP3. The audio track is pulled out on this device.</p>
+        </div>
+        <a class="pill-link" href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">
+          Audio notes on the blog <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="tool-grid">
+        <div class="card inputs">
+          <div class="card-head">
+            <h3 class="card-title">Your audio</h3>
+            <button class="btn btn-ghost btn-sm" id="audio-reset" type="button">Start over</button>
+          </div>
+
+          <div class="dropzone" id="audio-drop" tabindex="0" role="button" aria-label="Choose or drop an audio or video file">
+            <span class="dropzone-icon" aria-hidden="true">🎵</span>
+            <p class="dropzone-title">Drop an audio file or a video to keep its sound</p>
+            <p class="dropzone-sub">MP3 · WAV · OGG · M4A · AAC · FLAC · WebM · <strong>MP4</strong> — or <span class="link-like">browse</span></p>
+            <input class="dropzone-input" id="audio-input" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.webm,.mp4,.m4v,.mov">
+          </div>
+
+          <div class="file-chip" id="audio-file" hidden>
+            <span class="file-chip-name" id="audio-file-name"></span>
+            <span class="file-chip-meta" id="audio-file-meta"></span>
+          </div>
+
+          <div class="notice is-error" id="audio-error" hidden></div>
+          <div class="notice" id="audio-note" hidden></div>
+
+          <div id="audio-loaded" hidden>
+            <dl class="kv-list">
+              <dt>Length</dt><dd id="audio-len">—</dd>
+              <dt>Sample rate</dt><dd id="audio-rate">—</dd>
+              <dt>Channels</dt><dd id="audio-ch">—</dd>
+              <dt>Source</dt><dd id="audio-src">—</dd>
+            </dl>
+
+            <div class="wave-wrap">
+              <canvas class="wave-canvas" id="audio-wave" aria-label="Waveform with the selected region shaded"></canvas>
+              <div class="wave-legend">
+                <span><span class="legend-swatch" aria-hidden="true"></span>Kept region — drag its two edges</span>
+                <span id="audio-selection">0:00.0 – 0:00.0</span>
+              </div>
+            </div>
+
+            <div class="audio-transport">
+              <button class="btn btn-primary btn-sm" id="audio-play" type="button">▶ Play selection</button>
+              <button class="btn btn-ghost btn-sm" id="audio-stop" type="button">Stop</button>
+              <span class="audio-time"><span id="audio-playhead">0:00.0</span><span class="sep">/</span><span id="audio-total">0:00.0</span></span>
+            </div>
+
+            <div class="field-row" style="margin-top:1rem">
+              <label class="field" for="audio-start">
+                <span class="field-label">Start</span>
+                <span class="input-wrap">
+                  <input id="audio-start" type="number" min="0" step="0.1" value="0" inputmode="decimal">
+                  <span class="unit">sec</span>
+                </span>
+              </label>
+              <label class="field" for="audio-end">
+                <span class="field-label">End</span>
+                <span class="input-wrap">
+                  <input id="audio-end" type="number" min="0" step="0.1" value="0" inputmode="decimal">
+                  <span class="unit">sec</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="btn-row btn-row-wrap">
+              <button class="btn btn-chip" id="audio-full" type="button">Keep the whole file</button>
+              <button class="btn btn-chip" id="audio-playhead-start" type="button">Start at playhead</button>
+            </div>
+
+            <label class="field" for="audio-format">
+              <span class="field-label">Save as</span>
+              <select class="select" id="audio-format">
+                <option value="wav" selected>WAV — 16-bit, lossless</option>
+                <option value="mp3-128">MP3 — 128 kbps</option>
+                <option value="mp3-192">MP3 — 192 kbps</option>
+                <option value="mp3-320">MP3 — 320 kbps</option>
+              </select>
+            </label>
+            <p class="field-hint">MP3 is much smaller; WAV keeps every sample. Long files take longer to encode in MP3 — the bar below shows how far along it is.</p>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="audio-convert" type="button" disabled>Trim &amp; convert</button>
+              <span class="copy-note" id="audio-status" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="progress" id="audio-progress" hidden><span class="progress-bar" id="audio-progress-bar"></span></div>
+            <p class="progress-text" id="audio-progress-text" hidden></p>
+          </div>
+        </div>
+
+        <div class="card results">
+          <p class="result-label">Output</p>
+          <div class="empty-state" id="audio-result-empty">
+            <strong>Nothing converted yet</strong>
+            The trimmed file appears here with its length, format and size. You can listen to it once before you download, and convert again with a different bitrate if the size is wrong.
+          </div>
+
+          <div id="audio-result" hidden>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-label">Output</span>
+                <strong id="audio-out-size">—</strong>
+                <span class="stat-sub" id="audio-out-format">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Length</span>
+                <strong id="audio-out-len">—</strong>
+                <span class="stat-sub" id="audio-out-range">—</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Source</span>
+                <strong id="audio-out-src-size">—</strong>
+                <span class="stat-sub" id="audio-out-saved">—</span>
+              </div>
+            </div>
+
+            <audio class="audio-player" id="audio-player" controls preload="metadata"></audio>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" id="audio-download" href="#" download>Download audio</a>
+            </div>
+            <p class="fine-print" id="audio-result-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <details class="notes card">
+        <summary>MP4, codecs and why a file might be refused</summary>
+        <div class="notes-body">
+          <p><strong>Video files:</strong> an MP4, M4V, MOV or WebM file is opened for its audio track only — the video is ignored. A phone screen recording of a lecture, a downloaded clip or a camera file all work this way, and nothing is re-wrapped or uploaded.</p>
+          <p><strong>What decides success is the browser’s decoder,</strong> not this page. MP3, WAV, FLAC, OGG, AAC (M4A and most MP4s) and Opus in WebM are decoded by current Chrome, Edge, Safari and Firefox. If an MP4 uses a cinema-style codec — AC-3, E-AC-3, DTS, or 5.1 AAC inside some camera files — the browser may refuse it, and this page will say so instead of failing silently.</p>
+          <p><strong>If a file is refused:</strong> play it once in your browser or phone first; if it plays, it can usually be converted. Otherwise export it from the app that made it as MP3 or WAV, or re-save it with a tool such as VLC, HandBrake or ffmpeg (<span class="mono">ffmpeg -i input.mp4 -vn -c:a libmp3lame out.mp3</span>).</p>
+          <p><strong>MP3 encoding</strong> uses lamejs at 128, 192 or 320 kbps and keeps the original sample rate and channel count (up to stereo). WAV export is 16-bit PCM, the safe interchange format everywhere else.</p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand">Quick File Converter</p>
+        <p class="footer-text">Practical file tools from the <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>. Free to use, no account, no upload.</p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline">Printable planners, 4K wallpapers and video loops made by the same studio — for the desk these files end up on.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-vertical-video-loops-pack" target="_blank" rel="noopener">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener">Browse the whole store <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+        </ul>
+      </div>
+      <p class="footer-note">No file you choose here is uploaded, stored or sent anywhere: images are drawn to a canvas, PDFs are assembled with pdf-lib and rendered with pdf.js, and audio is decoded with the Web Audio API — all inside this tab. Close it and nothing is left behind. The download links above are a small shop from the same studio; they open Gumroad and nothing about your files is shared with it.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy">Built for people who just need the file smaller, joined or cut.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/lame.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

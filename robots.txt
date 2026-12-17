@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://come0100-jpg.github.io/quick-file-converter/sitemap.xml
