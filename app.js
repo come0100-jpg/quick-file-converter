@@ -1423,6 +1423,7 @@
     playOffset: 0,
     raf: 0,
     peaks: null,
+    peakMax: 1,
     dragHandle: null,
     resultUrl: null,
     resultBlob: null
@@ -1445,6 +1446,7 @@
     var step = Math.max(1, Math.floor(length / columns));
     var stride = Math.max(1, Math.floor(step / 800));
     var peaks = new Float32Array(columns * 2);
+    var peakMax = 0;
 
     for (var col = 0; col < columns; col++) {
       var from = col * step;
@@ -1460,8 +1462,10 @@
       }
       peaks[col * 2] = min;
       peaks[col * 2 + 1] = max;
+      if (-min > peakMax) peakMax = -min;
+      if (max > peakMax) peakMax = max;
     }
-    return peaks;
+    return { peaks: peaks, peakMax: peakMax };
   }
 
   function redrawWaveform() {
@@ -1488,7 +1492,10 @@
     var ink = styles.getPropertyValue('--ink').trim() || '#1c1b18';
 
     var mid = cssH / 2;
-    var amp = cssH * 0.44;
+    // Quiet recordings would look like a flat line, so the drawing is scaled to
+    // the file's own peak (never more than 6x, so noise floor stays small).
+    var norm = audioState.peakMax > 0.002 ? Math.min(6, 0.96 / audioState.peakMax) : 1;
+    var amp = cssH * 0.44 * norm;
 
     ctx.fillStyle = faint;
     ctx.fillRect(0, 0, cssW, cssH);
@@ -1676,7 +1683,9 @@
 
       // Peaks at roughly the canvas resolution, computed once per file.
       var columns = 1400;
-      audioState.peaks = computePeaks(buffer, columns);
+      var peakInfo = computePeaks(buffer, columns);
+      audioState.peaks = peakInfo.peaks;
+      audioState.peakMax = peakInfo.peakMax;
 
       $('audio-file-name').textContent = file.name;
       $('audio-file-meta').textContent = fmtBytes(file.size) + ' · ' + (ext ? ext.toUpperCase() : 'audio');
@@ -1968,7 +1977,7 @@
     }
     audioState = {
       file: null, buffer: null, ctx: null, start: 0, end: 0, playing: false,
-      source: null, startedAt: 0, playOffset: 0, raf: 0, peaks: null,
+      source: null, startedAt: 0, playOffset: 0, raf: 0, peaks: null, peakMax: 1,
       dragHandle: null, resultUrl: null, resultBlob: null
     };
     $('audio-file').hidden = true;
