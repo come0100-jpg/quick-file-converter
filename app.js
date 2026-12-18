@@ -1,7 +1,8 @@
 /* ==========================================================================
    Quick File Converter — app.js
    Image · Images ↔ PDF · PDF merge/split · Audio converter & trimmer.
-   Everything runs in the browser: no network calls, no uploads, no storage.
+   Everything runs in the browser: no uploads, no storage. Page views are counted
+   with Google Analytics 4 (gtag.js in index.html).
    ========================================================================== */
 (function () {
   'use strict';

@@ -16,7 +16,7 @@ every byte stays on the device that opened the page.
 
 ## Privacy
 
-- No `fetch`, no XHR, no analytics, no cookies. All libraries are served from this repository.
+- No `fetch` or XHR for your files, no cookies. Page views are counted with Google Analytics 4 (`G-DNGVSZ3SN9`). All conversion libraries are served from this repository.
 - Files are read with `FileReader`/`File` APIs, processed in memory, and released when the tab closes.
 - Downloads are generated locally as blob URLs; nothing is written to any server.
 - The only outside links are in the footer (blog, sibling tools, Gumroad store) and they open in a new tab.
